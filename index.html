@@ -1,0 +1,180 @@
+```html
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá do Miguel</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef9ff;
+    color:#164c78;
+    text-align:center;
+}
+nav{
+    background:#fff;
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+nav a{
+    margin:0 10px;
+    text-decoration:none;
+    color:#0876bd;
+    font-weight:bold;
+}
+section{
+    padding:40px 20px;
+}
+h1,h2{
+    color:#0a4f8f;
+}
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+.time-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    min-width:100px;
+}
+.gift{
+    background:white;
+    border:1px solid #ccc;
+    padding:20px;
+    border-radius:10px;
+    margin:10px;
+    display:inline-block;
+}
+form{
+    max-width:500px;
+    margin:auto;
+}
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    background:#0876bd;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:30px;
+    cursor:pointer;
+}
+footer{
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#mensagem">Mensagem</a>
+<a href="#presentes">Presentes</a>
+<a href="#presenca">Presença</a>
+<a href="#localizacao">Localização</a>
+</nav>
+
+<section id="inicio">
+<h1>Seja Bem-vindo!</h1>
+<p>Que alegria ter você aqui celebrando a espera do nosso pequeno <b>Miguel</b></p>
+
+<div class="countdown">
+    <div class="time-card"><strong id="days">00</strong><br>Dias</div>
+    <div class="time-card"><strong id="hours">00</strong><br>Horas</div>
+    <div class="time-card"><strong id="minutes">00</strong><br>Minutos</div>
+    <div class="time-card"><strong id="seconds">00</strong><br>Segundos</div>
+</div>
+
+<p>
+"Deixem vir a mim os pequeninos,<br>
+porque dos tais é o reino dos céus."<br>
+Lucas 18:16
+</p>
+</section>
+
+<section id="mensagem">
+<h2>Mensagem dos Papais</h2>
+<p>
+Estamos vivendo um dos momentos mais felizes das nossas vidas e queremos compartilhar essa alegria com pessoas tão especiais.
+<br><br>
+Cada carinho, cada palavra e cada presença fazem toda a diferença na chegada do nosso pequeno Miguel.
+<br><br>
+Com amor,<br>
+<b>Eric e Ester</b>
+</p>
+</section>
+
+<section id="presentes">
+<h2>Lista de Presentes</h2>
+
+<div class="gift">Casal<br>Fralda M + Lenço ou Mimo</div>
+<div class="gift">Famílias<br>Fralda G + Mimo + Lenço</div>
+<div class="gift">Individual<br>Fralda P ou M</div>
+
+</section>
+
+<section id="presenca">
+<h2>Confirme sua Presença</h2>
+
+<form>
+<input type="text" placeholder="Nome completo" required>
+<input type="text" placeholder="Telefone / WhatsApp" required>
+<input type="number" placeholder="Quantas pessoas irão?" required>
+<textarea placeholder="Mensagem para os papais"></textarea>
+<button type="submit">Enviar confirmação</button>
+</form>
+</section>
+
+<section id="localizacao">
+<h2>Localização</h2>
+
+<p>
+Rua 25, Bela Vista, Nº 301
+</p>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Rua%2025%2C%20Bela%20Vista%2C%20301" target="_blank">
+<button>Como chegar</button>
+</a>
+
+</section>
+
+<footer>
+Obrigado por fazer parte desse momento tão especial ♥
+</footer>
+
+<script>
+var eventDate = new Date('2026-08-16T15:00:00').getTime();
+
+function updateCountdown(){
+    var now = new Date().getTime();
+    var distance = eventDate - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
+
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
+```
